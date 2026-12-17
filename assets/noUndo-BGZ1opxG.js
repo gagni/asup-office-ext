@@ -1,0 +1,1 @@
+function e(e,t){return t?`${e} (It cannot be undone from the pane.)`:e}export{e as t};

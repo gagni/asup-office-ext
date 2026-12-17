@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Office Assistant: one task pane for Excel, Word and PowerPoint.
+     Its addresses point at the Vite dev server here (https://localhost:3000, see `npm run certs` and
+     `npm run dev`) and at the hosted pane in the published copy, written by scripts/hostedManifest.ts.
+     The TaskpaneId Office.AutoShowTaskpaneWithDocument lets a document open the pane by itself
+     (Settings > "Open the assistant with this document"). -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>1d9241f8-b203-4cdc-804a-0b0cc41e7524</Id>
+  <Version>0.1.0.0</Version>
+  <ProviderName>Office Assistant</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Office Assistant">
+    <Override Locale="fr-FR" Value="Assistant Office"/>
+    <Override Locale="es-ES" Value="Asistente de Office"/>
+    <Override Locale="pt-BR" Value="Assistente do Office"/>
+  </DisplayName>
+  <Description DefaultValue="Chat with the model of your choice to read and edit the open Word, Excel or PowerPoint document.">
+    <Override Locale="fr-FR" Value="Discutez avec le modèle de votre choix pour lire et modifier le document Word, Excel ou PowerPoint ouvert."/>
+    <Override Locale="es-ES" Value="Chatea con el modelo que elijas para leer y editar el documento de Word, Excel o PowerPoint abierto."/>
+    <Override Locale="pt-BR" Value="Converse com o modelo de sua escolha para ler e editar o documento do Word, Excel ou PowerPoint aberto."/>
+  </Description>
+  <IconUrl DefaultValue="https://gagni.github.io/asup-office-ext/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://gagni.github.io/asup-office-ext/assets/icon-64.png"/>
+  <Hosts>
+    <Host Name="Workbook"/>
+    <Host Name="Document"/>
+    <Host Name="Presentation"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://gagni.github.io/asup-office-ext/index.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="OfficeAssistant.Group">
+                <Label resid="Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16"/>
+                  <bt:Image size="32" resid="Icon.32"/>
+                  <bt:Image size="80" resid="Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="OfficeAssistant.Show">
+                  <Label resid="Show.Label"/>
+                  <Supertip>
+                    <Title resid="Show.Label"/>
+                    <Description resid="Show.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>Office.AutoShowTaskpaneWithDocument</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="OfficeAssistant.Group">
+                <Label resid="Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16"/>
+                  <bt:Image size="32" resid="Icon.32"/>
+                  <bt:Image size="80" resid="Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="OfficeAssistant.Show">
+                  <Label resid="Show.Label"/>
+                  <Supertip>
+                    <Title resid="Show.Label"/>
+                    <Description resid="Show.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>Office.AutoShowTaskpaneWithDocument</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+      <Host xsi:type="Presentation">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="OfficeAssistant.Group">
+                <Label resid="Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16"/>
+                  <bt:Image size="32" resid="Icon.32"/>
+                  <bt:Image size="80" resid="Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="OfficeAssistant.Show">
+                  <Label resid="Show.Label"/>
+                  <Supertip>
+                    <Title resid="Show.Label"/>
+                    <Description resid="Show.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>Office.AutoShowTaskpaneWithDocument</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://gagni.github.io/asup-office-ext/assets/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://gagni.github.io/asup-office-ext/assets/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://gagni.github.io/asup-office-ext/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://gagni.github.io/asup-office-ext/index.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Group.Label" DefaultValue="Assistant">
+          <bt:Override Locale="es-ES" Value="Asistente"/>
+          <bt:Override Locale="pt-BR" Value="Assistente"/>
+        </bt:String>
+        <bt:String id="Show.Label" DefaultValue="Open Assistant">
+          <bt:Override Locale="fr-FR" Value="Ouvrir l'assistant"/>
+          <bt:Override Locale="es-ES" Value="Abrir asistente"/>
+          <bt:Override Locale="pt-BR" Value="Abrir assistente"/>
+        </bt:String>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Show.Tip" DefaultValue="Opens the assistant pane to chat about, and edit, this document.">
+          <bt:Override Locale="fr-FR" Value="Ouvre le volet de l'assistant pour discuter de ce document et le modifier."/>
+          <bt:Override Locale="es-ES" Value="Abre el panel del asistente para conversar sobre este documento y editarlo."/>
+          <bt:Override Locale="pt-BR" Value="Abre o painel do assistente para conversar sobre este documento e editá-lo."/>
+        </bt:String>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

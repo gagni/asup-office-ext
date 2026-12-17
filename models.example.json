@@ -1,0 +1,31 @@
+{
+  "models": [
+    {
+      "label": "Local fake model",
+      "protocol": "openai",
+      "baseUrl": "http://127.0.0.1:8787/v1",
+      "model": "fake",
+      "images": false
+    },
+    {
+      "label": "My OpenAI model",
+      "protocol": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "model": "gpt-5",
+      "apiKey": "sk-...",
+      "maxOutputTokens": 8192,
+      "contextWindow": 128000,
+      "inputPricePerMillion": 1,
+      "outputPricePerMillion": 4
+    },
+    {
+      "label": "My Claude model",
+      "protocol": "anthropic",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "model": "claude-sonnet-5-5",
+      "apiKey": "sk-ant-...",
+      "reasoning": "low",
+      "webSearch": true
+    }
+  ]
+}
