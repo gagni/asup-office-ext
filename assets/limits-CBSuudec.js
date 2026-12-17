@@ -1,0 +1,1 @@
+import{n as e}from"./toolMessage-CWYRiHbv.js";function t(t,n){return{label:e[t].replace(/\{(\w+)\}/g,(e,t)=>String(n?.[t]??``)),message:n===void 0?{key:t}:{key:t,params:n}}}var n=2e3,r=25e3,i=2e4,a=5e4,o=2e4;export{i as a,o as i,n,t as o,r,a as t};
